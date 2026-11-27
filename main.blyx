@@ -1,0 +1,39 @@
+use std::cli;
+use std::text;
+use vendor::artifact_promote::artifact_promote;
+
+fn main() {
+    let arguments = cli_args();
+    if args_len(arguments) > 0 {
+        if args_len(arguments) % 2 != 0 {
+            stderr_line("Expected event and value pairs");
+            process_exit(2);
+        }
+        let mut live = artifact_promote_start();
+        let mut i = 0;
+        while i < args_len(arguments) {
+            let input = args_at(arguments, i + 1);
+            if !text_is_number(input) {
+                stderr_line("Expected a whole numeric event value");
+                process_exit(2);
+            }
+            live = artifact_promote_step(live, args_at(arguments, i), text_number(input));
+            let command = artifact_promote_command(live);
+            println!(command);
+            if command == "reject" { process_exit(1); }
+            i += 2;
+        }
+        return;
+    }
+    let mut state = artifact_promote_start();
+    state = artifact_promote_step(state, "build", 17.0);
+    println!(artifact_promote_command(state));
+    state = artifact_promote_step(state, "passed", 17.0);
+    println!(artifact_promote_command(state));
+    state = artifact_promote_step(state, "approve", 17.0);
+    println!(artifact_promote_command(state));
+    state = artifact_promote_step(state, "promote", 18.0);
+    println!(artifact_promote_command(state));
+    state = artifact_promote_step(state, "promote", 17.0);
+    println!(artifact_promote_command(state));
+}

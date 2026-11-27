@@ -1,0 +1,35 @@
+use std::cli;
+use vendor::artifact_promote::artifact_promote;
+
+fn main() {
+    let mut state = artifact_promote_start();
+    state = artifact_promote_step(state, "build", 17.0);
+    println!(artifact_promote_command(state));
+    state = artifact_promote_step(state, "passed", 17.0);
+    println!(artifact_promote_command(state));
+    state = artifact_promote_step(state, "approve", 17.0);
+    println!(artifact_promote_command(state));
+    state = artifact_promote_step(state, "promote", 18.0);
+    println!(artifact_promote_command(state));
+    state = artifact_promote_step(state, "promote", 17.0);
+    println!(artifact_promote_command(state));
+    println!(len(artifact_promote_step([], "bad", 0.0)));
+    println!(artifact_promote_command(artifact_promote_step(artifact_promote_start(), "unrecognized", 0.0)));
+    println!(len(artifact_promote_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "build");
+    events = args_push(events, "passed");
+    events = args_push(events, "approve");
+    events = args_push(events, "promote");
+    println!(artifact_promote_command(artifact_promote_replay(events, [17, 17, 17, 17])));
+    let branch_0 = artifact_promote_step([0, 0, 0], "build", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && artifact_promote_command(branch_0) == "deploy_staging");
+    let branch_1 = artifact_promote_step([1, 0, 0], "failed", 0.0);
+    println!(at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && artifact_promote_command(branch_1) == "quarantine");
+    let branch_2 = artifact_promote_step([1, 0, 0], "passed", 0.0);
+    println!(at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && artifact_promote_command(branch_2) == "request_signoff");
+    let branch_3 = artifact_promote_step([3, 0, 0], "approve", 0.0);
+    println!(at(branch_3, 0) == 4.0 && at(branch_3, 1) == 0.0 && artifact_promote_command(branch_3) == "permit_promotion");
+    let branch_4 = artifact_promote_step([4, 0, 0], "promote", 0.0);
+    println!(at(branch_4, 0) == 5.0 && at(branch_4, 1) == 0.0 && artifact_promote_command(branch_4) == "deploy_production");
+}

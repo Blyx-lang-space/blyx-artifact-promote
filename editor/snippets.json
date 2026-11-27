@@ -1,0 +1,27 @@
+{
+  "artifact_promote_start": {
+    "prefix": "artifact_promote_start",
+    "body": "artifact_promote_start()",
+    "description": "Artifact Promote \u00b7 Promote exactly the artifact digest token that passed staging and block substituted build IDs."
+  },
+  "artifact_promote_step": {
+    "prefix": "artifact_promote_step",
+    "body": "artifact_promote_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Artifact Promote \u00b7 Promote exactly the artifact digest token that passed staging and block substituted build IDs."
+  },
+  "artifact_promote_command": {
+    "prefix": "artifact_promote_command",
+    "body": "artifact_promote_command(${1:snapshot})",
+    "description": "Artifact Promote \u00b7 Promote exactly the artifact digest token that passed staging and block substituted build IDs."
+  },
+  "artifact_promote_replay": {
+    "prefix": "artifact_promote_replay",
+    "body": "artifact_promote_replay(${1:events}, ${2:values})",
+    "description": "Artifact Promote \u00b7 Promote exactly the artifact digest token that passed staging and block substituted build IDs."
+  },
+  "Import artifact_promote": {
+    "prefix": "use_artifact_promote",
+    "body": "use vendor::artifact_promote::artifact_promote;",
+    "description": "Import the installed Artifact Promote module"
+  }
+}

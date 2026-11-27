@@ -1,0 +1,5 @@
+deploy_staging
+request_signoff
+permit_promotion
+reject
+deploy_production
