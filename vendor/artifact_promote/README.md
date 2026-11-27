@@ -2,7 +2,9 @@
 
 Promote exactly the artifact digest token that passed staging and block substituted build IDs.
 
-Reliability and delivery · framework · 0.1.1
+Reliability and delivery · framework · 0.1.2
+
+Framework bird: Red-legged seriema.
 
 ## Drive the workflow
 
@@ -31,10 +33,10 @@ blyxc native-run main.blyx -- build 17 passed 17 approve 17 promote 17
 ## Try the published project
 
 ```sh
-nest demo artifact_promote@0.1.1
+nest demo artifact_promote@0.1.2
 blyxc native-run artifact_promote-demo/main.blyx
 ```
 
-Install with `nest add artifact_promote@0.1.1` and import `vendor::artifact_promote::artifact_promote`.
+Install with `nest add artifact_promote@0.1.2` and import `vendor::artifact_promote::artifact_promote`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
