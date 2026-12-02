@@ -1,0 +1,56 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use artifact_promote;
+
+pub fn artifact_promote_verify_install() -> i64 {
+    let mut state = artifact_promote_start();
+    state = artifact_promote_step(state, "build", 17.0);
+    if (artifact_promote_command(state)) != "deploy_staging" { return 1; }
+    state = artifact_promote_step(state, "passed", 17.0);
+    if (artifact_promote_command(state)) != "request_signoff" { return 2; }
+    state = artifact_promote_step(state, "approve", 17.0);
+    if (artifact_promote_command(state)) != "permit_promotion" { return 3; }
+    state = artifact_promote_step(state, "promote", 18.0);
+    if (artifact_promote_command(state)) != "reject" { return 4; }
+    state = artifact_promote_step(state, "promote", 17.0);
+    if (artifact_promote_command(state)) != "deploy_production" { return 5; }
+    if (len(artifact_promote_step([], "bad", 0.0))) != 0 { return 6; }
+    if (artifact_promote_command(artifact_promote_step(artifact_promote_start(), "unrecognized", 0.0))) != "reject" { return 7; }
+    if (len(artifact_promote_replay(args_new(), [1]))) != 0 { return 8; }
+    let mut events = args_new();
+    events = args_push(events, "build");
+    events = args_push(events, "passed");
+    events = args_push(events, "approve");
+    events = args_push(events, "promote");
+    if (artifact_promote_command(artifact_promote_replay(events, [17, 17, 17, 17]))) != "deploy_production" { return 9; }
+    let branch_0 = artifact_promote_step([0, 0, 0], "build", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && artifact_promote_command(branch_0) == "deploy_staging") != true { return 10; }
+    let branch_1 = artifact_promote_step([1, 0, 0], "failed", 0.0);
+    if (at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && artifact_promote_command(branch_1) == "quarantine") != true { return 11; }
+    let branch_2 = artifact_promote_step([1, 0, 0], "passed", 0.0);
+    if (at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && artifact_promote_command(branch_2) == "request_signoff") != true { return 12; }
+    let branch_3 = artifact_promote_step([3, 0, 0], "approve", 0.0);
+    if (at(branch_3, 0) == 4.0 && at(branch_3, 1) == 0.0 && artifact_promote_command(branch_3) == "permit_promotion") != true { return 13; }
+    let branch_4 = artifact_promote_step([4, 0, 0], "promote", 0.0);
+    if (at(branch_4, 0) == 5.0 && at(branch_4, 1) == 0.0 && artifact_promote_command(branch_4) == "deploy_production") != true { return 14; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn artifact_promote_check_name(code: i64) -> str {
+    if code == 1 { return "build 17.0: deploy_staging"; }
+    if code == 2 { return "passed 17.0: request_signoff"; }
+    if code == 3 { return "approve 17.0: permit_promotion"; }
+    if code == 4 { return "promote 18.0: reject"; }
+    if code == 5 { return "promote 17.0: deploy_production"; }
+    if code == 6 { return "len(artifact_promote_step([], \"bad\", 0.0))"; }
+    if code == 7 { return "artifact_promote_command(artifact_promote_step(artifact_promote_start(), \"unrecognized\", 0.0))"; }
+    if code == 8 { return "len(artifact_promote_replay(args_new(), [1]))"; }
+    if code == 9 { return "artifact_promote_command(artifact_promote_replay(events, [17, 17, 17, 17]))"; }
+    if code == 10 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && artifact_promote_command(branch_0) == \"deploy_staging\""; }
+    if code == 11 { return "at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && artifact_promote_command(branch_1) == \"quarantine\""; }
+    if code == 12 { return "at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && artifact_promote_command(branch_2) == \"request_signoff\""; }
+    if code == 13 { return "at(branch_3, 0) == 4.0 && at(branch_3, 1) == 0.0 && artifact_promote_command(branch_3) == \"permit_promotion\""; }
+    if code == 14 { return "at(branch_4, 0) == 5.0 && at(branch_4, 1) == 0.0 && artifact_promote_command(branch_4) == \"deploy_production\""; }
+    ""
+}
