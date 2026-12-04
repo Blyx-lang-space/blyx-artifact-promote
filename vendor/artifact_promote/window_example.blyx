@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use artifact_promote;
+
+fn main() {
+    let initial = artifact_promote_cursor();
+    let first = artifact_promote_replay_window(initial, 0, args_push(args_new(), "build"), [17.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_new(), "build"), "passed"), "approve"), "promote");
+    let values = [17.0, 17.0, 17.0, 17.0];
+    let finished = artifact_promote_replay_window(first, 0, remaining, values);
+    let repeated = artifact_promote_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(artifact_promote_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
